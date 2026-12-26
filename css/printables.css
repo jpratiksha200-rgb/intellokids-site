@@ -1,0 +1,81 @@
+/* Printable worksheets (js/printables.js): the parents' screens and the print rules.
+   Fetched by js/printables.js (only while IK_CONFIG.printables is on), and loaded by the public page
+   /printable-worksheets/. Every class here starts with "pr-". */
+
+/* ---- the card in the Parents' area and on a child's page (on top of the site's .card and .pr-row in styles.css, the
+   subscription card's layout without its .sub-card class, which the Parents' area keeps for the plan status) ---- */
+.pr-entry { margin-top: 20px; border-left-color: var(--brainy-cyan); }
+.dashboard > .pr-entry { margin-top: 0; }
+
+/* ---- #/printables : the list ---- */
+.pr-page .pr-intro { max-width: 62ch; margin: 0 0 14px; }
+.pr-note { margin: 0 0 16px; }
+.pr-kids { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
+.pr-kids .chip { text-decoration: none; display: inline-flex; align-items: center; }
+.pr-cat { margin: 26px 0 12px; }
+.pr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 16px; }
+.pr-set { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.pr-set-top { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: start; }
+.pr-one { margin: 0; }
+.pr-thumb { display: block; aspect-ratio: 186 / 248; background: #fff; border: 1px solid #d5dee3; border-radius: 6px; padding: 5px;
+  box-shadow: 0 1px 5px rgba(31, 58, 68, .12); overflow: hidden; }
+.pr-thumb:hover, .pr-thumb:focus-visible { border-color: var(--brainy-cyan); }
+.pr-thumb svg, .pr-paper svg { display: block; width: 100%; height: auto; }
+/* After the free trial (no plan): a padlock instead of the little page. */
+.pr-thumb.pr-locked { display: grid; place-items: center; font-size: 34px; background: var(--sky-mist, #eef7fa); box-shadow: none; }
+.pr-set-text h3 { margin: 0 0 2px; font-size: 19px; line-height: 1.25; }
+.pr-set-text p { margin: 0 0 6px; }
+.pr-set-text p:last-child { margin-bottom: 0; }
+.pr-vars { display: flex; flex-wrap: wrap; gap: 6px; }
+.pr-var { display: inline-flex; align-items: center; justify-content: center; min-width: 42px; min-height: 42px; padding: 4px 10px;
+  border: 2px solid var(--brainy-cyan-soft); border-radius: 12px; background: #fff; color: var(--brainy-teal-dark);
+  font-weight: 700; text-decoration: none; line-height: 1.15; text-align: center; }
+.pr-var:hover { background: var(--sky-mist); }
+.pr-var.active { background: var(--brainy-cyan); border-color: var(--brainy-cyan); color: #fff; }
+
+/* ---- #/printables/<sheet> : the page as it will print ---- */
+.pr-sheet > .pr-vars { margin: 4px 0 14px; }
+.pr-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 6px 0 8px; }
+.pr-tip { margin: 0 0 4px; }
+/* During the free trial: the prints left today. */
+.pr-left { margin: 0 0 12px; font-weight: 700; color: var(--brainy-teal-dark); }
+.pr-lock { font-size: 56px; line-height: 1; margin: 6px 0 0; }
+.pr-paper { position: relative; max-width: 780px; margin: 14px auto 8px; padding: 4.6%; background: #fff; border-radius: 6px;
+  box-shadow: 0 2px 20px rgba(31, 58, 68, .2); overflow: hidden; }
+/* During the free trial, once today's prints are used: the whole page, marked as a preview. */
+.pr-paper.is-preview::after { content: attr(data-mark); position: absolute; inset: 0; display: grid; place-items: center;
+  font: 700 clamp(44px, 13vw, 130px)/1 var(--font-head); letter-spacing: .08em; color: rgba(31, 58, 68, .14);
+  transform: rotate(-32deg); pointer-events: none; }
+@media (max-width: 520px) {
+  .pr-set { padding: 12px; }
+  .pr-set-top { grid-template-columns: 84px minmax(0, 1fr); gap: 10px; }
+}
+
+/* ---- the public page /printable-worksheets/ (built by infra/seo/build.js once the worksheets are live; that page
+   loads this file next to styles.css). Small pictures of a few sheets, three in a row, two on a phone. ---- */
+.pr-public .about-grid { margin-top: 0; }
+.pr-public .about-grid.pr-n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* four blocks: two and two, not three and one */
+.pr-public .about-block h3 { font-size: 22px; margin: 0 0 8px; }
+.pr-previews { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: 1128px; }
+.pr-previews figure { margin: 0; }
+.pr-previews img { display: block; box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 3 / 4; padding: 4%; background: #fff;
+  border: 1px solid #d5dee3; border-radius: 6px; box-shadow: 0 2px 10px rgba(31, 58, 68, .14); }
+.pr-previews figcaption { margin-top: 8px; font-size: 15px; line-height: 1.4; color: var(--ink-soft); }
+@media (max-width: 700px) {
+  .pr-previews { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .pr-public .about-grid.pr-n4 { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---- printing: only the open sheet, one sheet on one page ----
+   The sheet is 186 × 248 mm. At min(100%, 186mm) wide it fits inside A4 and US Letter whatever margins the printer or
+   the browser's print window uses, so nothing is cut off and nothing runs onto a second page. js/printables.js keeps
+   the sheet in #pr-print (a child of <body>) and marks <html> with .pr-print-on while a sheet is open.
+   Reusable: any other printable page can do the same with its own box and class (see the certificate pages). */
+#pr-print { display: none; }
+@page pr-sheet { margin: 12mm; }
+@media print {
+  html.pr-print-on, html.pr-print-on body { background: #fff !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; }
+  html.pr-print-on body > *:not(#pr-print) { display: none !important; }
+  html.pr-print-on #pr-print { display: block !important; page: pr-sheet; }
+  html.pr-print-on #pr-print svg { display: block; width: min(100%, 186mm); height: auto; margin: 0 auto; break-inside: avoid; page-break-inside: avoid; }
+}
