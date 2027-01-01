@@ -1,0 +1,91 @@
+/* The Learner Badge and the certificates (js/badges.js). Its own file, so it never collides with css/styles.css.
+   The print rules of a certificate are inside js/certificates.js (self-contained). */
+
+/* ----- the medal picture ----- */
+.bg-art { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* ----- child's home: the small badge beside the child's picture ----- */
+.scene-me .bg-chip { position: absolute; z-index: 3; top: -4px; right: -30px; width: 78px; padding: 4px; border-radius: 50%; line-height: 0;
+  filter: drop-shadow(0 4px 0 rgba(8, 71, 79, .18)); transition: transform .15s; -webkit-tap-highlight-color: transparent; }
+.scene-me .bg-chip:hover, .scene-me .bg-chip:focus-visible { transform: scale(1.12) rotate(-4deg); }
+.scene-me .bg-chip.none { opacity: .92; }
+@media (max-width: 600px) { .scene-me .bg-chip { width: 54px; right: -18px; top: -6px; } }
+
+/* ----- the badge screen (#/kid/<id>/badge) ----- */
+.bg-card { max-width: 780px; margin: 0 auto; }
+.bg-ladder { list-style: none; margin: 0 0 20px; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; align-items: end; }
+.bg-step { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
+.bg-step-art { width: min(100%, 108px); transition: transform .2s; }
+.bg-step-name { font-family: var(--font-head); font-weight: 600; font-size: clamp(13px, 2.7vw, 19px); color: var(--ink-soft); margin: 2px 0 6px; overflow-wrap: anywhere; }
+.bg-step.got .bg-step-name { color: var(--brainy-teal-dark); }
+.bg-stair { display: block; width: 100%; height: calc(16px + var(--k) * 18px); border-radius: 14px 14px 0 0; background: var(--brainy-cyan-soft); }
+.bg-step.got .bg-stair { background: linear-gradient(var(--sunshine), #FFB703); }
+.bg-step.next .bg-stair { background: repeating-linear-gradient(135deg, var(--brainy-cyan-soft) 0 10px, #D9F8FB 10px 20px); }
+.bg-step.here .bg-step-art { transform: scale(1.14); filter: drop-shadow(0 0 12px rgba(255, 196, 0, .95)); }
+.bg-next { border-top: 3px dashed var(--brainy-cyan-soft); padding-top: 12px; }
+.bg-next h2 { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: clamp(22px, 3.6vw, 30px); margin: 4px 0 10px; }
+.bg-next-art { width: 52px; flex: none; }
+.bg-top h2 { padding: 12px 0; }
+.bg-bar { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 68px; margin: 8px 0; padding: 10px 14px; border: 0; border-radius: 18px;
+  background: var(--sky-mist); text-align: start; }
+.bg-bar:hover, .bg-bar:focus-visible { background: #DDF6FA; }
+.bg-bar-icon { flex: none; font-size: 30px; line-height: 1; }
+.bg-bar-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.bg-bar-name { font-family: var(--font-head); font-weight: 600; font-size: 18px; color: var(--brainy-teal-dark); }
+.bg-bar .bar { flex: none; min-width: 0; height: 18px; background: #fff; box-shadow: inset 0 0 0 2px var(--brainy-cyan-soft); }
+.bg-bar-num { flex: none; min-width: 5.6em; text-align: end; font-family: var(--font-head); font-weight: 600; font-size: 20px; color: var(--brainy-teal-dark); white-space: nowrap; }
+.bg-bar.full .bar i { background: linear-gradient(90deg, #8BE09A, var(--leaf)); }
+.bg-tick { color: #2F7D3E; }
+.bg-listen { display: flex; margin: 14px auto 0; }
+@media (max-width: 600px) {
+  .bg-ladder { gap: 4px; }
+  .bg-stair { height: calc(12px + var(--k) * 12px); }
+  .bg-bar { gap: 8px; padding: 8px 10px; }
+  .bg-bar-icon { font-size: 26px; }
+  .bg-bar-name { font-size: 16px; }
+  .bg-bar-num { font-size: 17px; }
+}
+
+/* ----- the reveal: a new badge or a certificate (the one surprise of that moment) ----- */
+.bg-reveal { position: relative; text-align: center; min-height: 420px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.bg-reveal .rays { position: absolute; left: 50%; top: 44%; width: 620px; height: 620px; margin: -310px 0 0 -310px; border-radius: 50%; pointer-events: none;
+  background: repeating-conic-gradient(rgba(255, 210, 31, .28) 0 10deg, transparent 10deg 20deg); animation: spin 14s linear infinite;
+  -webkit-mask: radial-gradient(circle, #000 20%, transparent 68%); mask: radial-gradient(circle, #000 20%, transparent 68%); }
+.bg-reveal-art { position: relative; width: min(220px, 54vw); animation: pop .7s; filter: drop-shadow(0 12px 22px rgba(0, 0, 0, .4)); }
+.bg-reveal h2 { position: relative; color: #fff; font-size: clamp(28px, 6vw, 40px); margin: 4px 0; text-shadow: 0 3px 0 rgba(0, 0, 0, .25); }
+.bg-reveal-cert { position: relative; max-width: 420px; margin: 6px 0 14px; padding: 8px 16px; border-radius: 16px; background: rgba(255, 255, 255, .16); color: #FFF6CF; font-weight: 700; font-size: 18px; }
+.bg-reveal .btn { position: relative; }
+@media (prefers-reduced-motion: reduce) { .bg-reveal .rays, .bg-reveal-art { animation: none; } .scene-me .bg-chip, .bg-step-art { transition: none; } }
+
+/* ----- parents: the card on the child's progress page ----- */
+.bg-parent h3 { margin: 18px 0 2px; }
+.bg-p-top { display: flex; gap: 16px; align-items: center; }
+.bg-p-art { width: 92px; flex: none; }
+.bg-p-now { font-family: var(--font-head); font-weight: 600; font-size: 22px; color: var(--brainy-teal-dark); margin: 0 0 4px; overflow-wrap: anywhere; }
+.bg-p-row { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(90px, 1fr) auto; gap: 6px 14px; align-items: center; padding: 10px 0; border-top: 1px solid var(--brainy-cyan-soft); }
+.bg-p-row:first-of-type { border-top: 0; }
+.bg-p-label { display: flex; flex-direction: column; min-width: 0; }
+.bg-p-row .bar { min-width: 0; }
+.bg-p-num { font-weight: 800; white-space: nowrap; color: var(--brainy-teal-dark); }
+.bg-p-row.full .bar i { background: var(--leaf); }
+.bg-p-row.full .bg-p-num { color: #2F7D3E; }
+.bg-p-topnote { font-weight: 700; }
+.cert-paper { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; margin: 8px 0 2px; font-weight: 700; }
+.cert-paper label { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; cursor: pointer; }
+.cert-paper input { width: 20px; height: 20px; accent-color: var(--brainy-teal); }
+.cert-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.cert-item { display: flex; gap: 12px; align-items: center; min-width: 0; padding: 10px; border-radius: 16px; background: var(--sky-mist); }
+.cert-thumb { flex: none; width: 136px; padding: 0; border: 2px solid var(--brainy-cyan-soft); border-radius: 8px; overflow: hidden; background: #fff; line-height: 0; }
+.cert-thumb:hover, .cert-thumb:focus-visible { border-color: var(--brainy-cyan); }
+.cert-thumb svg, .cert-view svg.cert { display: block; width: 100%; height: auto; }
+.cert-item-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cert-item-btns { margin-top: 6px; gap: 8px; }
+.cert-note { margin: 12px 0 0; padding: 10px 14px; border-radius: 14px; background: #FFF8DC; }
+.cert-view svg.cert { border-radius: 10px; box-shadow: 0 4px 18px rgba(0, 0, 0, .16); margin-bottom: 14px; }
+.chat-badge.bg-new { background: #E3F7E6; color: #2F7D3E; }
+@media (max-width: 600px) {
+  .bg-p-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .bg-p-label { grid-column: 1 / -1; }
+  .cert-list { grid-template-columns: 1fr; }
+  .cert-thumb { width: 112px; }
+}

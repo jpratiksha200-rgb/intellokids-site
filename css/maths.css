@@ -1,0 +1,103 @@
+/* ===== Maths (js/maths-ui.js, owner 2026-12-25): its own section, seven levels: look, listen, tap =====
+   Maths shares Reading's page layout (the rd-* rules in styles.css: head, level cards, page grid, card, dots, check,
+   parents' card). Only what is new for Maths is here: the tile, the picture with its steps, the big line and the table. */
+.t-maths { background: #3730A3; }                                      /* the 🔢 Maths tile: white text 9.6:1 */
+.mt-part-name { margin: 0 0 8px; font-family: var(--font-head); color: var(--ink-soft); font-size: 18px; font-weight: 600; }
+.mt-tile { min-height: 88px; }
+.mt-tile .mt-svg { width: auto; height: 54px; max-width: 100%; max-height: none; }
+.mt-t-txt { display: inline-flex; align-items: center; gap: 6px; font-size: 25px; font-weight: 700; line-height: 1.1; }
+.mt-t-txt .mt-fr { font-size: 17px; }
+
+/* One page: Brainy's line, the picture, the big line, the yellow button */
+.mt-card { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.mt-say { width: 100%; margin-bottom: 0; flex-wrap: nowrap; }
+.mt-say .bubble { flex: 1; min-height: 66px; line-height: 1.3; text-align: start; }
+.mt-stage { width: 100%; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+/* A picture is as wide as what it shows needs (--mw, set by js/maths-art.js), so a few things are drawn big on a phone. */
+.mt-svg { display: block; width: 100%; height: auto; max-height: min(44vh, 400px); margin: 0 auto; overflow: visible; }
+.mt-stage .mt-svg { max-width: var(--mw, none); }
+.mt-stage.mt-square .mt-svg { max-width: 520px; max-height: min(60vh, 520px); }
+.mt-line { margin: 0; min-height: 1.25em; font-family: var(--font-head); font-weight: 700; font-size: clamp(38px, 9vw, 60px); line-height: 1.25; color: var(--brainy-teal-dark); }
+.mt-eq { display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .26em; }
+.mt-eq b { font-weight: 700; }
+.mt-eq i { font-style: normal; color: #C2410C; }
+.mt-tens { color: #0E6E7E; }
+.mt-ones { color: #C2410C; }
+.mt-dim { opacity: .28; }
+/* A fraction written the school way */
+.mt-fr { display: inline-flex; flex-direction: column; align-items: center; font-size: .62em; line-height: 1; vertical-align: middle; }
+.mt-fr b { font-weight: 700; }
+.mt-fr i { display: block; width: 1.25em; height: .12em; min-height: 3px; margin: .12em 0; border-radius: 2px; background: currentColor; }
+.mt-line .mt-fr { font-size: .78em; }
+.mt-go { min-width: 190px; }
+
+/* The picture's moving parts (classes set by js/maths-models.js) */
+.mt-fade { transition: opacity .35s ease; }
+.mt-hidden { opacity: 0 !important; pointer-events: none; }
+.mt-move { transition: transform .55s cubic-bezier(.3, 1.2, .5, 1); }
+.mt-arr { transition: transform .8s ease; }
+.mt-it { cursor: pointer; }
+.mt-svg .hl { filter: drop-shadow(0 0 5px #FFB703) drop-shadow(0 0 2px #FFB703); }
+.mt-svg .gone { opacity: .2; }
+.mt-tick text { transition: fill .2s, transform .2s; transform-box: fill-box; transform-origin: center; }
+.mt-tick.on text { fill: #C2410C; transform: scale(1.35); }
+.mt-cell.a rect { fill: #FFE27A; }
+.mt-cell.b rect { fill: #A7E8B4; }
+.mt-band { fill: transparent; transition: fill .25s; }
+.mt-row.on .mt-band { fill: #FFF1B8; }
+.mt-card.on rect { fill: #FFF4D6; stroke: #F59E0B; }
+.mt-fbar .mt-part { transition: stroke .2s, stroke-width .2s; }
+.mt-fbar.cuts .mt-part, .mt-fbar.parts .mt-part.on { stroke: #C2410C; stroke-width: 8; }
+
+/* A times table, built row by row */
+.mt-table { display: grid; grid-template-rows: repeat(6, auto); grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px 14px; width: 100%; max-width: 560px; margin: 0 auto; }
+.mt-trow { padding: 3px 8px; border: 3px solid var(--brainy-cyan-soft); border-radius: 14px; background: #fff; font-family: var(--font-head); font-weight: 700;
+  font-size: clamp(20px, 5.4vw, 30px); line-height: 1.3; color: var(--brainy-teal-dark); cursor: pointer; transition: opacity .3s, background .2s, border-color .2s; }
+.mt-trow.hl { border-color: var(--sunshine-dark); background: #FFF9DB; }
+
+/* The check after a part: number, fraction and picture answers */
+.mt-num { font-family: var(--font-head); font-weight: 700; font-size: clamp(40px, 9vw, 60px); line-height: 1; color: var(--brainy-teal-dark); }
+.mt-num .mt-fr { font-size: .8em; }
+.mt-choices .choice { min-width: clamp(92px, 26vw, 150px); padding: 10px; }
+.mt-choices .choice .mt-svg { width: clamp(96px, 30vw, 150px); max-height: none; }      /* big enough to count what is in the picture */
+.mt-choices.mt-wide { flex-direction: column; align-items: center; gap: 12px; }                  /* two ten frames: one answer per row */
+.mt-choices.mt-wide .choice { width: min(100%, 400px); min-height: 0; }
+.mt-choices.mt-wide .choice .mt-svg { width: 100%; }
+.mt-askrow { max-width: 520px; margin: 0 auto 14px; }
+.mt-askrow .mt-svg { max-height: 90px; }
+
+@media (max-width: 699px) {
+  .mt-card { gap: 8px; }
+  .mt-say { gap: 6px; }
+  .mt-say .rd-brainy { width: 54px; }
+  .mt-say .bubble { min-height: 56px; padding: 10px 12px; font-size: 18px; }
+  .mt-table { gap: 5px 8px; }
+  .mt-tile { min-height: 76px; }
+  .mt-choices .choice .mt-svg { max-height: 26vw; }                     /* square pictures: three answers and Skip fit one phone screen */
+  /* A crowded picture (the number line to 20, two ten frames, 20 counters in a row) uses the card's whole width. */
+  .mt-stage.mt-wide { width: calc(100% + 2 * var(--card-pad) - 8px); margin-inline: calc(4px - var(--card-pad)); }
+}
+/* A tablet held upright: the picture gives way a little on a short screen, so the ◀ ▶ arrows stay on the screen. */
+@media (min-width: 700px) and (max-width: 899px) and (min-height: 700px) {
+  .mt-card .mt-svg { max-height: clamp(260px, calc(100vh - 650px), 400px); }
+  .mt-card .mt-stage.mt-square .mt-svg { max-height: clamp(260px, calc(100vh - 650px), 520px); }
+}
+/* A wide screen (laptop, desktop, tablet on its side): the picture on the left; Brainy's line, the big line and the
+   yellow button on the right. The whole page fits one screen, so the button is never below the fold. */
+@media (min-width: 900px) {
+  .mt-card { --mt-pic: clamp(240px, calc(100vh - 400px), 400px); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px 32px; align-items: center; justify-items: center; min-height: calc(var(--mt-pic) + 2 * var(--card-pad)); }
+  .mt-card > .mt-stage { grid-column: 1; grid-row: 1 / 4; }
+  .mt-card > .mt-say { grid-column: 2; grid-row: 1; align-self: start; }
+  .mt-card > .mt-line { grid-column: 2; grid-row: 2; font-size: clamp(30px, min(3.4vw, 5.6vh), 52px); }
+  .mt-card > .mt-go { grid-column: 2; grid-row: 3; align-self: end; }
+  .mt-card .mt-svg { max-height: var(--mt-pic); }
+  .mt-card .mt-stage.mt-square .mt-svg { max-height: clamp(240px, calc(100vh - 400px), 520px); }
+  .mt-card .mt-trow { font-size: clamp(18px, calc((100vh - 502px) / 7.8), 30px); }   /* a times table also fits a low laptop screen */
+  /* The check after a part: the answers and Skip fit a low laptop screen too. Two-ten-frame answers go side by side. */
+  .mt-choices .choice .mt-svg { width: clamp(96px, 19vh, 150px); }
+  .mt-askrow .mt-svg { max-height: min(90px, 10vh); }
+  .mt-choices.mt-wide { flex-direction: row; flex-wrap: nowrap; align-items: stretch; }
+  .mt-choices.mt-wide .choice { flex: 1 1 0; width: auto; max-width: 340px; }
+}
+@media (prefers-reduced-motion: reduce) { .mt-fade, .mt-move, .mt-arr { transition: none; } }

@@ -1,0 +1,87 @@
+/* First words in another language (js/words-ui.js, owner 2026-12-25): its own section on the child's playground.
+   Loaded after css/styles.css (index.html); it only adds the wd-* classes, the 🌍 tile colour and the playground grid
+   for eight small tiles. */
+.t-words { background: #4F46E5; }                                      /* the 🌍 Languages tile: white text 6.3:1 */
+.tiles-small:has(> :nth-child(8):last-child) { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 600px) { .tiles-small:has(> :nth-child(8):last-child) { grid-template-columns: repeat(2, 1fr); } }
+
+.wd-head h1 { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 12px; }
+.wd-name { min-width: 0; overflow-wrap: anywhere; }
+
+/* The language being learned (a chip above the topics) and the language picker */
+.wd-now { margin: 0 0 16px; text-align: center; }
+.wd-chip { display: inline-flex; align-items: center; gap: 10px; padding: 6px 18px 6px 8px; border-radius: 999px; background: #fff; box-shadow: var(--shadow);
+  font-family: var(--font-head); font-size: 22px; color: var(--brainy-teal-dark); text-decoration: none; min-height: 56px; }
+.wd-chip .flag-badge { width: 44px; height: 44px; border-width: 3px; }
+.wd-swap { font-size: 20px; }
+a.wd-chip:hover { transform: translateY(-2px); }
+.wd-langs { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-top: 8px; }
+.wd-lang { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 170px; padding: 20px 18px; border-radius: var(--radius); background: #fff;
+  border: 3px solid var(--brainy-cyan-soft); box-shadow: 0 5px 0 rgba(14, 110, 126, .14); font-family: var(--font-head); color: var(--brainy-teal-dark);
+  cursor: pointer; transition: transform .12s, border-color .12s; }
+.wd-lang:hover { transform: translateY(-3px); border-color: var(--brainy-cyan); }
+.wd-lang.on { border-color: var(--sunshine); background: #FFFBEA; }
+.wd-lang .flag-badge { width: 92px; height: 92px; }
+.wd-lang b { font-size: 26px; font-weight: 600; line-height: 1.1; }
+.wd-lang span:last-child { font-size: 17px; color: var(--ink-soft); }
+
+/* The ten topics */
+.wd-topics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.wd-topic { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 12px 14px; border-radius: var(--radius);
+  background: #fff; box-shadow: var(--shadow); border: 3px solid transparent; text-decoration: none; color: var(--brainy-teal-dark);
+  font-family: var(--font-head); text-align: center; transition: transform .12s; }
+.wd-topic:hover { transform: translateY(-3px); }
+.wd-topic.current { border-color: var(--sunshine); }
+.wd-topic.done { border-color: #9ADBA6; background: #F3FBF4; }
+.wd-topic.held { filter: grayscale(.6); opacity: .8; }
+.wd-topic-icon { font-size: 54px; line-height: 1.1; }
+.wd-topic-name { font-size: 21px; font-weight: 600; line-height: 1.15; min-height: 2.3em; display: flex; align-items: center; overflow-wrap: anywhere; }
+.wd-topic .bar { flex: none; width: 100%; min-width: 0; height: 10px; }
+.wd-tick { position: absolute; top: 6px; right: 10px; color: #2F7D3E; font-weight: 800; font-size: 22px; }
+
+/* One word: the picture, the word in the new language, the child's own word smaller */
+.wd-card { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.wd-pic { border: 0; background: none; padding: 0; cursor: pointer; font-size: clamp(120px, 30vw, 180px); line-height: 1.15; display: grid; place-items: center;
+  transition: transform .15s; font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; }
+.wd-art { display: block; width: 1.1em; height: 1.1em; }
+.wd-word { border: 0; background: none; padding: 0 10px; margin: 0; cursor: pointer; font-family: var(--font-head); font-weight: 700; color: #B91C1C;
+  font-size: clamp(40px, 9.5vw, 68px); line-height: 1.15; border-radius: 16px; overflow-wrap: anywhere; transition: background .15s, transform .15s; }
+.wd-own { margin: 0 0 6px; font-family: var(--font-head); font-size: clamp(20px, 4.4vw, 26px); color: var(--ink-soft); }
+.wd-card.saying .wd-word { background: #FFF4D6; transform: scale(1.04); }
+.wd-card.saying .wd-pic { transform: scale(1.05); }
+.wd-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 16px 0 0; }
+.wd-nav-gap { width: 60px; flex: none; }
+.wd-dots, .wd-rounds { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 0; }
+.wd-dots i, .wd-rounds i { width: 14px; height: 14px; border-radius: 50%; background: var(--brainy-cyan-soft); }
+.wd-dots i.heard, .wd-rounds i.heard { background: var(--leaf); }
+.wd-dots i.on, .wd-rounds i.on { box-shadow: 0 0 0 3px var(--sunshine-dark); background: var(--sunshine); }
+.wd-dots i.on.heard { background: var(--leaf); }
+
+/* Brainy asks (the picker and the check) */
+.wd-ask { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+.wd-brainy { width: 74px; flex: none; }
+.wd-ask .bubble { font-family: var(--font-head); color: var(--brainy-teal-dark); font-size: 21px; margin: 0; }
+.wd-prompt { font-size: clamp(34px, 8vw, 52px); margin-bottom: 8px; }
+.wd-choices .choice { font-size: clamp(64px, 15vw, 96px); line-height: 1.15; min-width: clamp(96px, 26vw, 160px); padding: 8px 12px;
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; display: grid; place-items: center; }
+.wd-rounds { margin-top: 14px; }
+.wd-skip { margin-top: 10px; }
+.wd-done h2 { margin: 10px 0 12px; }
+.wd-done .level-done { font-size: 22px; }
+
+/* Parents: the card on the child's page */
+.wd-parent h2 { display: flex; align-items: center; gap: 8px; }
+.wd-pflag { background: none; }
+.wd-pflag .flag-badge { width: 44px; height: 44px; border-width: 3px; }
+
+@media (max-width: 860px) { .wd-topics { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 699px) {
+  .wd-head h1 { padding-inline-end: 0; }
+  .wd-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .wd-topic-icon { font-size: 46px; }
+  .wd-topic-name { font-size: 19px; }
+  .wd-lang { min-width: 130px; padding: 16px 12px; }
+  .wd-lang .flag-badge { width: 76px; height: 76px; }
+  .wd-dots { gap: 6px; }
+  .wd-dots i { width: 12px; height: 12px; }
+}
